@@ -15,7 +15,7 @@ baixados. As fotos continuam no Drive; a Vercel hospeda só o site e as funçõe
 
 ```
 Pasta principal (a do DRIVE_FOLDER_ID)
-├── Primeira Eucaristia Crianças 2026     ← cada pasta aqui = um EVENTO (um botão na inicial)
+├── Primeira eucaristia 2026              ← cada pasta aqui = um EVENTO (um botão na inicial)
 │   ├── Cerimônia                          ← subpastas = SESSÕES dentro da página do evento
 │   ├── Meninas
 │   ├── Meninos
@@ -30,7 +30,7 @@ Pasta principal (a do DRIVE_FOLDER_ID)
 - **Sessões:** `cerimonia`, `meninas`, `meninos` e `familias` aparecem nessa ordem (com ou sem
   acento/maiúscula); outras subpastas vêm depois. Arquivos soltos ao lado das subpastas ficam em
   "Outras fotos".
-- **Endereço do evento:** `/e/<nome-da-pasta>`, ex.: `/e/primeira-eucaristia-criancas-2026`.
+- **Endereço do evento:** `/e/<nome-da-pasta>`, ex.: `/e/primeira-eucaristia-2026`.
   Renomear a pasta muda o endereço.
 
 ## 2. Criar a chave de API do Google
@@ -53,8 +53,7 @@ Pasta principal (a do DRIVE_FOLDER_ID)
 
 - **Textos da página inicial:** `index.html`.
 - **Vídeo de capa e imagem do botão de um evento:** `js/config.js` (hoje: o vídeo da Primeira
-  Eucaristia das Crianças, que aparece no evento cuja pasta tem "Primeira Eucaristia" e "Crianças"
-  no nome).
+  Eucaristia, que aparece no evento cuja pasta se chama "Primeira eucaristia 2026").
 - **Cores:** topo do `style.css`.
 
 ## Rodar localmente
