@@ -1,7 +1,8 @@
-# Galeria de fotos do evento
+# Fotos da Paróquia Nossa Senhora Rosa Mística
 
-Site que mostra as fotos de uma pasta do Google Drive e permite baixá-las em qualidade original.
-As fotos continuam no Drive; a Vercel hospeda só o site e uma função que lista as fotos.
+Site com uma página inicial da paróquia e um botão para cada evento. Cada evento é uma pasta do
+Google Drive; ao tocar no botão, abre a página com as fotos e vídeos daquela pasta, que podem ser
+baixados. As fotos continuam no Drive; a Vercel hospeda só o site e as funções que listam as pastas.
 
 ## 1. Deixar a pasta do Drive pública
 
@@ -10,9 +11,27 @@ As fotos continuam no Drive; a Vercel hospeda só o site e uma função que list
 3. Copie o link. O ID da pasta é o trecho depois de `/folders/`:
    `https://drive.google.com/drive/folders/`**`1AbC...xyz`**
 
-Cada subpasta vira uma sessão no site. As pastas `cerimonia`, `meninas`, `meninos` e `familias`
-aparecem nessa ordem (com ou sem acento/maiúscula); outras pastas aparecem depois, e fotos
-soltas na pasta principal ficam em "Outras fotos".
+### Como organizar as pastas
+
+```
+Pasta principal (a do DRIVE_FOLDER_ID)
+├── Primeira Eucaristia Crianças 2026     ← cada pasta aqui = um EVENTO (um botão na inicial)
+│   ├── Cerimônia                          ← subpastas = SESSÕES dentro da página do evento
+│   ├── Meninas
+│   ├── Meninos
+│   └── Famílias
+└── Primeira Eucaristia Adultos 2026      ← sem subpastas: fotos e vídeos aparecem todos juntos
+```
+
+- **Evento novo:** crie uma pasta na pasta principal. Ela aparece sozinha na página inicial em
+  até ~5 minutos, como o primeiro botão (o evento mais recente fica no topo).
+- **Ano:** se o nome da pasta tiver um ano ("... 2026"), ele vira o ano do evento; senão, usa o
+  ano em que a pasta foi criada.
+- **Sessões:** `cerimonia`, `meninas`, `meninos` e `familias` aparecem nessa ordem (com ou sem
+  acento/maiúscula); outras subpastas vêm depois. Arquivos soltos ao lado das subpastas ficam em
+  "Outras fotos".
+- **Endereço do evento:** `/e/<nome-da-pasta>`, ex.: `/e/primeira-eucaristia-criancas-2026`.
+  Renomear a pasta muda o endereço.
 
 ## 2. Criar a chave de API do Google
 
@@ -32,8 +51,11 @@ soltas na pasta principal ficam em "Outras fotos".
 
 ## Personalizar
 
-Edite os textos marcados com `EDITE` no `index.html` (nome da igreja, evento, data).
-As cores ficam no topo do `style.css`.
+- **Textos da página inicial:** `index.html`.
+- **Vídeo de capa e imagem do botão de um evento:** `js/config.js` (hoje: o vídeo da Primeira
+  Eucaristia das Crianças, que aparece no evento cuja pasta tem "Primeira Eucaristia" e "Crianças"
+  no nome).
+- **Cores:** topo do `style.css`.
 
 ## Rodar localmente
 
@@ -49,9 +71,14 @@ não abrem. Por isso o botão "Baixar" entrega a versão JPG em resolução chei
 Drive gera. No celular ele abre o menu de compartilhar ("Salvar imagem" → vai para a galeria).
 "Baixar sessão" abre a pasta daquela sessão no Drive (arquivos originais).
 
+Os vídeos tocam no player do próprio Google Drive (que ajusta a qualidade à internet de quem
+assiste); "Baixar" num vídeo abre o download do arquivo original no Drive.
+
 ## Como funciona
 
-- `api/photos.js` lista as imagens da pasta (e subpastas) pela API do Drive. A resposta fica
-  em cache na Vercel por 5 minutos, então fotos novas aparecem em até ~5 min.
-- As miniaturas e os downloads vêm direto do Drive (`drive.google.com/thumbnail` e `uc?export=download`).
-- "Baixar sessão" abre a subpasta no Drive, onde dá pra baixar tudo em .zip.
+- `api/events.js` lista as pastas de evento (com capa e contagem); `api/event.js` lista as fotos e
+  vídeos de um evento, por sessão. `api/_drive.js` tem o código comum. As respostas ficam em cache
+  na Vercel por 5 minutos, então mudanças no Drive aparecem em até ~5 min.
+- `index.html` + `js/home.js`: página inicial. `evento.html` + `js/evento.js`: página do evento
+  (o `vercel.json` manda `/e/...` para ela).
+- Miniaturas e downloads vêm direto do Drive.

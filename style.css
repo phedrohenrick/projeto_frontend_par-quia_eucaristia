@@ -87,6 +87,42 @@ h1 {
   height: 1px;
   background: var(--gold-soft);
 }
+.year[hidden] { display: none; }
+
+/* Página inicial: "Paróquia" pequeno em cima do nome */
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.home h1 { font-size: clamp(40px, 11vw, 84px); }
+.tagline {
+  margin: 16px auto 0;
+  max-width: 30ch;
+  font: italic 500 clamp(20px, 5.4vw, 26px)/1.25 'Cormorant Garamond', Georgia, serif;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* Página do evento: voltar para a inicial */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  float: left;
+  margin: -4px 0 8px;
+  padding: 8px 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back:hover { color: var(--ink); }
+.back + .logos { clear: both; }
 
 .cover {
   position: relative;
@@ -172,6 +208,102 @@ h1 {
 .btn:active { transform: scale(.97); }
 .btn-light { background: #fff; color: #1d1712; min-height: 40px; padding: 8px 16px; }
 
+/* ---------- Página inicial: botões dos eventos ---------- */
+.events {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 16px 0;
+}
+.events-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.events-title::after { content: ''; flex: 1; height: 1px; background: var(--gold-soft); }
+.event-grid {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 700px) { .event-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+@media (min-width: 1100px) { .event-grid { grid-template-columns: repeat(3, 1fr); } }
+.event-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -28px rgba(60, 40, 15, .6);
+  transition: transform .2s;
+}
+.event-card:active { transform: scale(.98); }
+.event-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .4s, transform .6s;
+}
+.event-card img.loaded { opacity: 1; }
+.event-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 14, 8, .82) 0%, rgba(20, 14, 8, .35) 38%, transparent 65%);
+}
+.event-card.empty { background: linear-gradient(135deg, var(--gold) 0%, #7d5420 100%); }
+.event-card.empty::after { display: none; }
+.event-card .info {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 1;
+}
+.event-card h3 {
+  margin: 0;
+  font: 600 clamp(28px, 7.5vw, 34px)/1.05 'Cormorant Garamond', Georgia, serif;
+  text-wrap: balance;
+}
+.event-card .meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .92;
+}
+.event-card .go {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background .2s, transform .2s;
+}
+@media (hover: hover) {
+  .event-card:hover img { transform: scale(1.04); }
+  .event-card:hover .go { background: var(--gold); transform: translateX(3px); }
+}
+.events .status { padding: 24px 0; }
+
 /* ---------- Navegação entre sessões (fixa no topo ao rolar) ---------- */
 .sections-nav {
   position: sticky;
@@ -191,6 +323,7 @@ h1 {
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 }
 .sections-nav::-webkit-scrollbar { display: none; }
+.sections-nav[hidden] { display: none; }
 .sections-nav a {
   flex: none;
   padding: 8px 16px;
@@ -295,6 +428,36 @@ main { padding: 0 var(--gap); }
 }
 @media (hover: none) { .tile .dl { display: none; } }
 
+/* Vídeos na galeria: botão de play e duração */
+.tile .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .5);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.tile .play svg { width: 22px; height: 22px; margin-left: 3px; }
+.tile .dur {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tile.is-video .open { cursor: pointer; }
+
 .foot {
   text-align: center;
   color: var(--muted);
@@ -363,6 +526,17 @@ main { padding: 0 var(--gap); }
 .next { right: 16px; }
 .nav[disabled] { visibility: hidden; }
 @media (hover: none) { .nav { display: none; } }
+
+/* Vídeo aberto no visualizador: player do Drive ocupa o espaço; as setas aparecem também no celular
+   (deslizar não funciona em cima do player) */
+.viewer-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.viewer.is-video .nav { display: grid; top: 40%; }
+.viewer.is-video .viewer-hint { visibility: hidden; }
+.viewer-stage img[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

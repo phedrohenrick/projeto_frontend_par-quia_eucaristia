@@ -4,22 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fbf7f0">
-  <title>Primeira Eucaristia 2026 · Paróquia Nossa Senhora Rosa Mística</title>
-  <meta name="description" content="Veja e baixe as fotos da Primeira Eucaristia 2026 da Paróquia Nossa Senhora Rosa Mística.">
+  <title>Paróquia Nossa Senhora Rosa Mística · Fotos</title>
+  <meta name="description" content="Fotos e vídeos dos eventos da Paróquia Nossa Senhora Rosa Mística, pela Pascom.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Primeira Eucaristia 2026">
-  <meta property="og:description" content="Paróquia Nossa Senhora Rosa Mística · Veja e baixe as fotos.">
-  <meta property="og:image" content="/assets/capa-900.jpg">
+  <meta property="og:title" content="Paróquia Nossa Senhora Rosa Mística">
+  <meta property="og:description" content="Veja e baixe as fotos dos nossos eventos.">
+  <meta property="og:image" content="/assets/logo-paroquia.png">
   <link rel="icon" href="/assets/logo-paroquia.png">
   <link rel="apple-touch-icon" href="/assets/logo-paroquia.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://lh3.googleusercontent.com">
-  <link rel="preload" as="image" href="/assets/capa-poster.jpg">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="home">
   <header class="hero">
     <div class="logos">
       <img class="logo-paroquia" src="/assets/logo-paroquia.png" alt="Brasão da Paróquia Nossa Senhora Rosa Mística" width="97" height="122">
@@ -27,63 +26,22 @@
     </div>
 
     <div class="title">
-      <h1>Primeira Eucaristia</h1>
-      <p class="parish">Nossa Senhora Rosa Mística</p>
-      <p class="year"><span>2026</span></p>
-    </div>
-
-    <div class="cover">
-      <video id="cover-video" src="/assets/capa.mp4" poster="/assets/capa-poster.jpg"
-        muted playsinline preload="auto" width="720" height="1264"
-        aria-label="Vídeo da celebração da Primeira Eucaristia"></video>
-      <button id="sound" class="sound" type="button" aria-pressed="false">
-        <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6m0-6 6 6"/></svg>
-        <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-        <span>Ativar som</span>
-      </button>
-    </div>
-
-    <div class="hero-actions">
-      <p id="count" class="count"></p>
+      <p class="eyebrow">Paróquia</p>
+      <h1>Nossa Senhora Rosa Mística</h1>
+      <p class="tagline">Fotos e vídeos dos momentos da nossa comunidade</p>
     </div>
   </header>
 
-  <nav id="sections-nav" class="sections-nav" aria-label="Sessões de fotos" hidden></nav>
-
-  <main id="gallery">
-    <p id="status" class="status" role="status">Carregando fotos…</p>
+  <main class="events">
+    <h2 class="events-title">Eventos</h2>
+    <p id="status" class="status" role="status">Carregando eventos…</p>
+    <div id="events" class="event-grid"></div>
   </main>
 
   <footer class="foot">
-    <p>Toque em uma foto para ampliar e baixar em qualidade original.</p>
     <p class="credit">Fotos: Pascom Rosa Mística</p>
   </footer>
 
-  <dialog id="viewer" class="viewer" aria-label="Visualizar foto">
-    <div class="viewer-top">
-      <span id="viewer-counter"></span>
-      <div class="viewer-tools">
-        <a id="viewer-download" class="btn btn-light" href="#">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-          Baixar
-        </a>
-        <button id="viewer-close" class="icon-btn" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="viewer-stage">
-      <button id="viewer-prev" class="icon-btn nav prev" aria-label="Foto anterior">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <img id="viewer-img" alt="">
-      <button id="viewer-next" class="icon-btn nav next" aria-label="Próxima foto">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-    <p class="viewer-hint">Deslize para o lado para ver a próxima</p>
-  </dialog>
-
-  <script src="/app.js" type="module"></script>
+  <script src="/js/home.js" type="module"></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/e/:slug", "destination": "/evento.html" }]
+}
